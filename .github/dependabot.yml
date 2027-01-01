@@ -1,21 +1,30 @@
 version: 2
 updates:
-  - package-ecosystem: npm
-    assignees:
-      - stfsy
-    directory: /
-    schedule:
-      interval: monthly
-    versioning-strategy: increase
-    groups:
-      vuepress:
-        patterns:
-          - "vuepress*"
-          - "@vuepress*"
-
-  - package-ecosystem: github-actions
-    assignees:
-      - stfsy
-    directory: /
-    schedule:
-      interval: monthly
+- package-ecosystem: npm
+  assignees:
+  - stfsy
+  directory: /
+  schedule:
+    interval: monthly
+  versioning-strategy: increase
+  groups:
+    vuepress:
+      patterns:
+      - "vuepress*"
+      - "@vuepress*"
+    all-npm-deps:
+      patterns:
+      - "*"
+      exclude-patterns:
+      - "vuepress*"
+      - "@vuepress*"
+- package-ecosystem: github-actions
+  assignees:
+  - stfsy
+  directory: /
+  schedule:
+    interval: monthly
+  groups:
+    all-github-actions:
+      patterns:
+      - "*"
